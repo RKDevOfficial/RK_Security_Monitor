@@ -1,0 +1,29 @@
+RK Security Monitor - dashboard upgrade
+
+## Setup
+
+- Replace `main.cpp` and `dashboard.h` in the `src` folder.
+- Keep the existing `platformio.ini` configuration:
+  - Board: `esp32dev`
+  - Framework: Arduino
+  - Platform: `espressif32 @ 9.0.0`
+- Connect to the `RK_Security` access point using the demo password
+  `ESP32Test123`, then open <http://192.168.4.1>.
+
+## Dashboard behavior
+
+- `GET /api/networks` returns the most recent scan.
+- `POST /api/scan` requests an extra scan.
+- Scans run automatically 30 seconds after completion.
+- Dashboard results refresh every 3 seconds.
+- Manual scans have a five-second cooldown.
+- Up to 60 results are displayed; the actual total is reported separately.
+- Wi-Fi scanning and the dashboard share one radio.
+- Password strength is checked locally in the browser and is not transmitted.
+
+## Notes
+
+- The dashboard uses no CDN or external dependencies.
+- Firmware has not been compiled on the target board.
+- The dashboard uses local HTTP and is accessible to anyone connected to the
+  access point. Change the demo Wi-Fi password before regular use.
